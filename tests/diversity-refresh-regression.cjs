@@ -24,7 +24,7 @@ function load(file){
   const s={
     document,globalThis:win,$:id=>document.getElementById(id),
     role:'student',draftRevision:0,adapter:null,
-    renderedFormRound:null,lastStudentPhase:'',lastVoteSignature:'',lastReflectionText:undefined,lastRenderKey:'',
+    renderedFormRound:null,lastStudentPhase:'',lastVoteSignature:'',lastReflectionText:undefined,lastRenderKey:'',lastRenderLang:'',DiversityI18n:{lang:'ko'},
     observationEdited:false,history:'',savedObservation:null,scrollMissionOnce:false,
     drafts:{observation:'',observationDifference:'',evidence:'',proposal:'',reason:'',imageId:'',reflection:'',reflection2:'',choice:'',choiceRound:'',drawCount:12},
     editedFields:new Set(),tabSession:null,
@@ -121,3 +121,29 @@ for(const [name,file] of Object.entries(FILES)){
     assert.equal(main.querySelector('details.scene-context').open,false);
   });
 }
+
+test('language switch ko -> en -> ko rebuilds the student screen and keeps unsaved drafts',async()=>{
+  const h=load(FILES.release);
+  const c={phase:'proposal',activeRound:'r1',open:true};
+  h.s.drafts.proposal='작성 중인 초안';h.s.editedFields.add('proposal');
+  await h.api.student(h.adapter,c,[]);
+  const base=h.overviewCalls();
+  await h.api.student(h.adapter,{...c},[]);
+  assert.equal(h.overviewCalls(),base,'same language and data: no rebuild');
+  for(const [lang,step] of [['en',1],['ko',2],['en',3]]){
+    h.s.DiversityI18n.lang=lang;
+    await h.api.student(h.adapter,{...c},[]);
+    assert.equal(h.overviewCalls(),base+step,'rebuild after switching to '+lang);
+    assert.equal(h.document.getElementById('proposal')?.value,'작성 중인 초안','draft kept after switching to '+lang);
+    await h.api.student(h.adapter,{...c},[]);
+    assert.equal(h.overviewCalls(),base+step,'no extra rebuild while '+lang+' stays');
+  }
+});
+
+test('a language switch is not swallowed by an in-flight refresh',()=>{
+  const src=fs.readFileSync(path.join(__dirname,FILES.release),'utf8');
+  assert.match(src,/if\(refreshing\)\{refreshQueued=languageChanged;return;\}/);
+  assert.match(src,/finally\{refreshing=false;if\(refreshQueued\)\{refreshQueued=false;refresh\(\);\}\}/);
+  assert.match(src,/onLanguageChange\(\(\)=>\{if\(adapter\)\{languageChanged=true;refresh\(\);\}/);
+  assert.match(src,/const renderKey=JSON\.stringify\(\[uiLang,/);
+});

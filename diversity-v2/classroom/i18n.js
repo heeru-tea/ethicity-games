@@ -131,6 +131,9 @@ const DIVERSITY_UI_TRANSLATIONS={
 "명 / 참여 요청 ":" / join requests: ",
 "명 · 연결은 집중이나 활동 여부를 뜻하지 않습니다.</p><table><tr><th>번호</th><th>연결 상태</th><th>제출 상태</th><th>확인 필요</th></tr>":"</p><table><tr><th>Number</th><th>Connection</th><th>Submission</th><th>Needs check</th></tr>",
 "미제출 명단 닫기":"Hide non-submitters",
+"이번 실험 선택 집계":"Choice tally for this experiment",
+"우리 반 생각 모아보기 · 선택 활동":"Our class’s ideas · optional activity",
+"참여 코드: ":"Join code: ",
 "미제출 명단 보기":"Show non-submitters",
 " 미제출 ":" not submitted: ",
 "번 · ":" · ",
@@ -310,6 +313,10 @@ function notifyLanguageChange(){for(const fn of changeListeners){try{fn();}catch
 // data-en (and data-en-alt / data-en-aria-label for images), leave the Korean
 // text as the element's normal content, and call translateStaticDom() on load
 // and after every toggle to swap textContent/alt/aria-label in place.
+// For DOM that is built once and then kept (buttons with bound handlers, e.g. the connection panel): record each
+// Korean text-only element's Korean and English (dictionary) text, unless the caller already set data-ko/data-en,
+// then show the current language. Later toggles are handled by translateStaticDom().
+function bilingual(scope){if(!scope)return;for(const el of scope.querySelectorAll('*')){if(el.dataset.en!==undefined||!el.childNodes.length||Array.from(el.childNodes).some(n=>n.nodeType!==3))continue;const ko=el.textContent;if(!/[가-힣]/.test(ko))continue;const en=uiEnglish(ko);if(en===ko)continue;el.dataset.ko=ko;el.dataset.en=en;}translateStaticDom(scope);}
 function translateStaticDom(scope){
  scope=scope||document;
  for(const el of scope.querySelectorAll('[data-en]')){if(el.dataset.ko===undefined)el.dataset.ko=el.textContent;el.textContent=lang==='en'?el.dataset.en:el.dataset.ko;}
@@ -329,7 +336,7 @@ function initLangToggle(buttonId,onToggle){
  translateStaticDom(document);
  btn.addEventListener('click',()=>{setLang(lang==='ko'?'en':'ko');paint();translateStaticDom(document);notifyLanguageChange();if(onToggle)onToggle();});
 }
-const api={get lang(){return lang;},tr,L,uiCopy,addTranslations,translateStaticDom,initLangToggle,setLang,onLanguageChange};
+const api={get lang(){return lang;},tr,L,uiCopy,addTranslations,translateStaticDom,bilingual,initLangToggle,setLang,onLanguageChange};
 if(typeof module!=='undefined')module.exports=api;
 root.DiversityI18n=api;
 })(globalThis);

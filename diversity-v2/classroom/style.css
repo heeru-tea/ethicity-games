@@ -362,3 +362,29 @@ to{opacity:1;transform:none}
 .game-diversity #mission-intro #intro-next{flex:1 1 50%}
 .game-diversity #mission-intro #intro-skip{font-size:13px}
 }
+/* Teacher proposal review queue: read picture + reason, check, approve in bulk; handled cards fold away. */
+.game-diversity .review-queue{margin:1rem 0;padding:1rem;border:2px solid #2f4f46;border-radius:10px;background:#fffdf6}
+.game-diversity .review-queue h3{margin-top:0}
+.game-diversity .review-bulk{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 .8rem;position:sticky;top:0;z-index:2;background:#fffdf6;padding:.4rem 0}
+.game-diversity .review-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.7rem}
+.game-diversity .review-card{border:1px solid #c9d3cf;border-radius:8px;padding:.6rem;background:#fff;display:flex;flex-direction:column;gap:.3rem}
+.game-diversity .review-card.is-done{opacity:.75;background:#f6f8f7}
+.game-diversity .review-card header{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.game-diversity .review-pick{display:inline-flex;align-items:center;gap:.35rem;font-size:1.05rem}
+.game-diversity .review-pick input{width:1.3rem;height:1.3rem}
+.game-diversity .review-card .teacher-picture{margin:0;max-width:none;flex-direction:column;align-items:flex-start;font-size:.9rem}
+.game-diversity .review-card .teacher-picture img{width:100%;max-width:12rem;height:auto;aspect-ratio:5/4}
+.game-diversity .review-text{font-weight:600;margin:.2rem 0}
+.game-diversity .review-reason,.game-diversity .review-note{margin:0;font-size:.95rem}
+.game-diversity .review-actions{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.game-diversity .review-actions button{padding:.3rem .6rem}
+.game-diversity .review-badge{display:inline-block;padding:.05rem .45rem;border-radius:999px;font-size:.85rem;font-weight:700}
+.game-diversity .review-pending{background:#ffe9a8;color:#5a4300}
+.game-diversity .review-approved{background:#d4f0dc;color:#1d5a32}
+.game-diversity .review-hold{background:#e3e6ea;color:#3a4048}
+.game-diversity .review-revise{background:#ffd9d2;color:#7a2416}
+.game-diversity .review-set{margin:.5rem 0}
+.game-diversity .review-empty{font-weight:600;color:#1d5a32}
+.game-diversity .record-save{margin:1rem 0;padding:1rem;border:2px dashed #2f4f46;border-radius:10px;background:#fffdf6}
+.game-diversity .record-save h3{margin-top:0}
+.game-diversity .record-save-note{font-size:.9rem;color:#5a4300}
