@@ -1,0 +1,107 @@
+/* The investigation desk */
+.game-accountability .introArt{position:relative}
+.poster{position:absolute;right:4%;bottom:7%;background:#fff0c4;border:3px solid #523e33;box-shadow:3px 4px #633a2570;padding:9px 13px;transform:rotate(-4deg);display:grid;text-align:center;color:#304e40;font-size:clamp(13px,1.5vw,19px)}
+.poster:before{content:"";position:absolute;left:32%;top:-9px;width:36%;height:14px;background:#ffda7fcf}
+.poster span{color:#9d4126;font-weight:bold}
+#caseLab button:disabled{opacity:.45;cursor:default;transform:none}
+#caseLab button[aria-pressed=true]:not(.photo){background:#ffe799!important;border-color:#705333!important;color:#3d392b!important}
+#caseLab .scaleBar,.strip,.reasonBox{background:#fffae8;border:2px solid #b9b89c;padding:14px 18px;margin:12px 0}
+#caseLab .scaleBar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#255448;color:#fff8db;border:4px solid #183e36;box-shadow:inset 0 0 0 2px #86a782}
+#caseLab .scaleBar h2{color:#fff4be;font-size:21px;margin:0 0 5px}
+#caseLab .scaleBar span{font-size:16px}
+.purse{flex:0 0 195px;text-align:center;color:#ffebad}
+.coins{display:flex;gap:5px;max-width:140px;flex-wrap:wrap;justify-content:center;margin:6px auto;min-height:22px}
+.coins i{box-sizing:border-box!important;width:22px;height:22px;display:inline-block;background:#ffda62;border:2px solid #824925;border-radius:50%;box-shadow:inset 2px 2px #fff0a6,inset -2px -2px #d88522,0 2px #925323;position:relative;animation:dropCoin .2s ease-out}
+.coins i:after{content:"";position:absolute;inset:5px;background:#b66a2d;transform:rotate(45deg)}
+@keyframes dropCoin{from{transform:translateY(-8px)}}
+.personGrid,.tasks,.reportGrid,.extraFiles{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.weight{background:#fff9e4;border:3px solid #33574b;padding:12px;box-shadow:0 4px #8f9175;text-align:center;min-width:0}
+.faceWrap{display:flex;align-items:center;flex-direction:column;gap:8px}
+#caseLab .face{width:116px;border:3px solid #674b39;box-shadow:0 0 0 3px #eee3bc;margin:2px auto}
+.weightCoins{min-height:58px;display:grid;align-content:center;place-items:center}
+.weightCoins .coins{margin:2px auto}
+.weightCoins .coins:empty{display:none}
+.stepper,.choices,.footV{display:flex;align-items:center;justify-content:center;gap:8px}
+.stepper{gap:15px;margin-bottom:12px}
+#caseLab .stepper button{font-size:23px;min-width:46px;padding:3px 8px!important}
+.stepper strong{min-width:36px;font-size:26px}
+#caseLab .mini{font-size:15px;padding:6px 9px!important}
+#caseLab .weight details{margin:10px 0 0;text-align:left;font-size:15px}
+#caseLab .choices button{flex:1;padding:6px 3px!important}
+#caseLab .weight>small{display:block;margin-top:12px}
+#caseLab .footV{margin:18px 0 10px;flex-wrap:wrap;justify-content:flex-end}
+#caseLab .footV button.go{min-width:195px}
+.reasonBox{display:grid;grid-template-columns:minmax(170px,auto) minmax(0,1fr);align-items:center;gap:6px 20px}
+.reasonBox .strip,#needProof{grid-column:1/-1;margin:0}
+#needProof{color:#913218;font-weight:bold}
+#caseLab :is(input,select,textarea){max-width:100%;min-width:0;padding:9px;border:2px solid #617967;color:#273e39;font:inherit;background:#fffef8}
+#caseLab .reasonBox p{margin:0}
+.tasks,.reportGrid,.extraFiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#caseLab .task{display:flex;align-items:center;gap:16px;text-align:left;min-height:145px;padding:18px!important}
+#caseLab .task,#caseLab .task:hover{display:flex!important}
+#caseLab .cork{grid-template-columns:repeat(3,minmax(0,1fr));padding:25px 5%;gap:22px 5%}
+#caseLab .photo canvas,#caseLab .photo b{height:clamp(56px,8vw,100px);object-fit:cover}
+#caseLab button.photo{font-size:15px}
+#caseLab .weight button{text-align:center}
+#caseLab .task strong{color:#205346}
+#caseLab .weight .stepper button{display:grid;place-items:center}
+#caseLab button:focus-visible{outline:3px solid #1567a6}
+@media(max-width:580px){
+#caseLab .cork{gap:21px 9px;padding:22px 12px}
+#caseLab button.photo{font-size:12px}
+#caseLab .weight .choices button{font-size:12px}
+}
+.task span{flex:1}
+.task strong{display:block;margin-bottom:8px;color:#1d5449}
+.extraFiles{margin:14px 0}
+#caseLab .file{font-size:16px;padding:8px!important;background:#ffebb7!important}
+.mailDesk{display:grid;place-items:center;gap:34px;min-height:440px;background:repeating-linear-gradient(0deg,#b67f4d 0 3px,#d4a36e 3px 7px,#ce9864 7px 52px);border:7px solid #66442f;box-shadow:inset 0 0 0 4px #906136;padding:40px 12px}
+.envelope{position:relative;width:min(96%,490px);aspect-ratio:1.78;display:flex;justify-content:center;align-items:center;gap:12px;flex-direction:column;background:#fff5d3;border:4px solid #755236;transform:rotate(-3deg);box-shadow:7px 9px #70462b75;animation:arrive .7s ease-out}
+.envelope:after{content:"";position:absolute;inset:3px;pointer-events:none;border:7px solid transparent;border-image:repeating-linear-gradient(45deg,#a94638 0 12px,transparent 12px 24px,#3f716c 24px 36px,transparent 36px 48px) 8}
+.envelope strong{font-size:clamp(17px,3vw,28px);border-bottom:2px dotted #996c41;padding:12px 6px 4px}
+.stamp{position:absolute;top:8%;right:6%;background:#ca5940;color:#fffde6;padding:3px 12px;border:3px dotted #fffce0;font-weight:bold}
+@keyframes arrive{from{transform:translateY(-48px) rotate(7deg);opacity:.4}}
+.letterSheet{background:repeating-linear-gradient(#fff9e5 0 30px,#ebe4c8 30px 31px);font-size:19px;line-height:1.63}
+#caseLab .letterSheet h2{color:#96422d}
+#caseLab #exhibitScreen,#caseLab #fileArt{border:3px solid #224738}
+#caseLab table{border-collapse:collapse;width:100%;text-align:center;font-size:16px}
+#caseLab th,#caseLab td{border:1px solid #afbaa7;padding:10px 4px}
+#caseLab thead{background:#dde9d5}
+#caseLab .reportGrid .labPaper{display:flex;flex-direction:column;min-width:0}
+#caseLab .strip{font-size:16px}
+@media(max-width:960px){
+.personGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#caseLab .task{flex-direction:column;gap:10px}
+#caseLab .faceWrap{flex-direction:row;justify-content:center}
+#caseLab .face{width:82px;margin:0}
+}
+@media(max-width:650px){
+#caseLab .scaleBar{display:block;padding:15px}
+#caseLab .scaleBar h2{font-size:18px}
+#caseLab .scaleBar span{font-size:14px}
+.purse{margin-top:7px;display:flex;align-items:center;justify-content:space-around;font-size:14px}
+.coins{gap:3px;max-width:109px}
+.coins i{width:18px;height:18px}
+.weight{padding:9px 5px;font-size:14px}
+.personGrid,.tasks,.extraFiles{gap:8px}
+#caseLab .faceWrap{flex-direction:column;gap:6px}
+#caseLab .choices{gap:4px;flex-wrap:wrap}
+#caseLab .choices .mini{font-size:12px;min-height:39px;padding:4px 1px!important}
+#caseLab .stepper{gap:4px}
+#caseLab .stepper button{min-width:37px;padding:2px!important}
+#caseLab .stepper strong{min-width:25px;font-size:20px}
+.weightCoins{min-height:48px}
+#caseLab .task{font-size:15px;padding:10px!important}
+#caseLab .reportGrid,.reasonBox{grid-template-columns:100%}
+#caseLab .footV button{width:100%;min-width:0}
+#caseLab .file{font-size:14px}
+#caseLab .labHead h1{font-size:23px}
+#caseLab .labHead button{max-width:42%}
+#caseLab .letterSheet{font-size:16px}
+#caseLab .strip{font-size:15px;padding:10px}
+#caseLab th,#caseLab td{font-size:14px;padding:6px 2px}
+.mailDesk{min-height:310px}
+.stamp{font-size:14px;padding:1px 6px}
+}
+
+@media(min-width:761px) and (max-height:850px){#caseLab .faceWrap{flex-direction:row;justify-content:center}#caseLab .face{width:104px;margin:0}#caseLab .weight{padding:8px}#caseLab .weight b{font-size:15px}.accidentCut img{width:144px}#caseLab .scaleBar{margin-bottom:8px;padding-top:8px;padding-bottom:8px}}

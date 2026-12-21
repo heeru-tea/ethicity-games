@@ -1,6 +1,14 @@
-# 책임성: 청소 로봇 사건 조사
+# 책임성 V3 · 깨진 화분 사건
 
-## 2026-11-15 2차 피드백 반영 (현재 새 조사)
+2026-12-21부터 [기존 수업 주소](https://heeru-tea.github.io/ethicity-games/accountability/)에서 V3를 제공합니다. [별도 V3 주소](https://heeru-tea.github.io/ethicity-games/accountability-v3/)도 같은 버전입니다.
+
+초등 4학년 40분 개인 탐험입니다. 첫 책임 토큰 → 교실 조사와 수사보드 → 조사 뒤 토큰 → 해결 부탁 → 미래에서 온 편지 → 사건 수첩 순으로 진행합니다. 진행 기록은 같은 탭에서 새로고침하면 이어집니다.
+
+## 이전 버전 기록
+
+아래 내용은 2026년 11월 버전에 관한 기록입니다. 교체 전 파일은 [기존 버전](https://github.com/heeru-tea/ethicity-games/tree/f412810ee5a3f127e34e32745291187afc949e5b/accountability)에서 확인할 수 있습니다.
+
+## 2026-11-15 2차 피드백 반영
 
 새 조사는 `second-feedback.js`에서 **단서 찾기 → 생각 정리 → 함께 해결** 3개 큰 활동으로 진행합니다. 기존 4단계 저장본은 자동 변환하지 않으며 종전 흐름과 원문 기록을 유지합니다. HTML은 base → accountability-revision.js → second-feedback.js → music-controller.js 순서로 실행합니다.
 
