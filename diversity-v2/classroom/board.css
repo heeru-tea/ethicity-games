@@ -1,0 +1,47 @@
+/* Classroom board window only. Loaded by board.html and (scoped under .bd-preview) by the teacher console preview. */
+:root{--bd-ink:#294b40;--bd-cream:#fff9e7;--bd-gold:#f3cf72;--bd-brown:#684c31;--bd-dark:#204e40}
+body.board-window{margin:0;height:100dvh;overflow:hidden;font-family:Ethicity,'Malgun Gothic',sans-serif;color:var(--bd-ink);background:linear-gradient(#182f2550,#182f2535),url(../../shared/ethicity-elementary-common-v1/backgrounds/classroom.png) center/cover;letter-spacing:0;word-break:keep-all}
+#stage,.bd-host{container-type:size}
+#stage{position:fixed;inset:0}
+.bd-inner{height:100cqh;display:flex;flex-direction:column;gap:1.4cqh;padding:2cqh 3cqw;box-sizing:border-box}
+.bd-top{display:flex;align-items:center;gap:1cqw;background:#fff9e7f7;border:3px solid #544931;padding:.4cqh 1cqw;font-size:1.4cqw;font-weight:700;box-shadow:0 4px #30231254}
+.bd-brand{display:flex;align-items:center;gap:.5em;font-weight:900}.bd-brand i{width:2em;height:2em;background:url(../../shared/ethicity-elementary-common-v1/characters/robot-portraits.png) 0 center/400% 100%;image-rendering:pixelated}
+.bd-grow{flex:1}.bd-top em{font-style:normal;border-radius:3px;background:var(--bd-gold);color:var(--bd-ink);font-size:1.35cqw;padding:.3em .8em}
+.bd-inner h1{margin:0;text-align:center;color:#fff9e7;background:var(--bd-dark);box-shadow:0 0 0 3px #57391f,inset 0 0 0 2px #bde0b336;border:5px solid #b98752;padding:.7cqh .5em;font-size:min(3cqw,5.7cqh);line-height:1.25;font-weight:700}
+.bd-area{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqh}
+.bd-pics{width:100%;flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.4cqh 1.2cqw}
+.bd-pics[data-n="1"]{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr}.bd-pics[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
+.bd-pics[data-n="3"],.bd-pics[data-n="4"]{grid-template-rows:1fr}.bd-pics[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bd-pics.dense{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.bd-pics[data-n="5"],.bd-pics[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.bd-pics.tiny{gap:3px;grid-template-columns:repeat(4,minmax(0,1fr))}.bd-pics.tiny[data-n]{grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
+.bd-pic{position:relative;min-height:0;background:#fff9e7;border-radius:5px;border:4px solid var(--bd-brown);box-shadow:inset 0 0 0 3px #ebd5a0,0 4px #33241577;overflow:hidden}
+.bd-pic img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.bd-pic strong{position:absolute;left:3%;bottom:4%;max-width:94%;background:#224c40;color:#fff9e7;border:2px solid #ffe2a2;border-radius:3px;padding:.15em .6em;font-size:min(1.35cqw,2.7cqh);line-height:1.3}
+.bd-quote{display:flex;align-items:center;gap:2cqw;max-width:88%;background:#fff9e7;border-radius:5px;border:4px solid var(--bd-brown);box-shadow:inset 0 0 0 3px #ebd5a0,0 4px #33241577;padding:2cqh 2cqw}
+.bd-quote .bd-pic{flex:none;width:30cqw;height:30cqh;max-height:32cqh}.bd-quote b{font-size:min(2.6cqw,5cqh);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.bd-qr{background:#fff;padding:1.2cqh;border:5px solid var(--bd-brown);box-shadow:0 0 0 3px #ebd5a0;width:min(48cqh,34cqw);aspect-ratio:1;display:grid;place-items:center;font-size:2cqw;text-align:center}.bd-qr svg{width:100%;height:100%;display:block}
+.bd-bot{background:url(../../shared/ethicity-elementary-common-v1/characters/robot-portraits.png) 0 center/400% 100%;image-rendering:pixelated;width:min(24cqw,34cqh);aspect-ratio:1}
+.bd-bot.big{width:min(30cqw,40cqh)}
+.bd-questions{background:#fff9e7;border-radius:5px;border:4px solid var(--bd-brown);box-shadow:inset 0 0 0 3px #ebd5a0,0 4px #33241577;padding:3cqh 3cqw;display:grid;gap:2.4cqh;max-width:90%}.bd-questions p{margin:0;font-size:min(2.6cqw,5cqh);line-height:1.45}
+.bd-progress{width:60%}.bd-progress progress{width:100%;height:2.4cqh;accent-color:#296546}
+.bd-bottom{display:flex;align-items:center;gap:1cqw;border:16px solid transparent;border-image:url(../../shared/ethicity-elementary-common-v1/ui/speech.png) 12 fill stretch;image-rendering:pixelated;padding:0 1cqw;font-size:min(1.8cqw,3.7cqh);color:var(--bd-ink)}
+.bd-bottom b{flex:1;font-weight:700;line-height:1.35}.bd-saebom{flex:none;width:min(5.6cqw,9cqh);height:min(5.6cqw,9cqh);background:url(../../shared/ethicity-elementary-common-v1/characters/saebom-portraits.png) 0 center/400% 100%;image-rendering:pixelated}
+.bd-chip{background:var(--bd-gold);color:var(--bd-ink);padding:.3em .55em;border:2px solid #836139;font-size:.8em;white-space:nowrap}.bd-chip.warn{background:#ffd8b0}
+.bd-compare{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;width:100%;flex:1;min-height:0}.bd-resultwrap{display:flex;width:100%;flex:1;min-height:0;gap:1cqw}.bd-resultwrap .bd-compare{flex:1}
+.bd-side{background:#fff9e7;border-radius:5px;border:4px solid var(--bd-brown);box-shadow:inset 0 0 0 3px #ebd5a0,0 4px #33241577;padding:.6cqw;display:flex;flex-direction:column;min-height:0;gap:.6cqh}.bd-side b{font-size:min(1.55cqw,3cqh);text-align:center}.bd-side .bd-pics{flex:1}
+.bd-side.after{border-color:#296546}.bd-pics.tiny .bd-pic{border-width:1px;box-shadow:none}
+.bd-counts{flex:none;width:13cqw;display:flex;flex-direction:column;gap:.5cqh;overflow:hidden;background:#fff9e7;border:4px solid var(--bd-brown);border-radius:5px;padding:.5cqw}.bd-count{display:flex;align-items:center;gap:.4cqw;min-height:0}.bd-count img{width:3.6cqw;height:2.8cqw;object-fit:cover;flex:none}.bd-n{font-size:min(1.4cqw,2.8cqh);font-weight:700}
+.bd-waiting{margin:auto;text-align:center;background:#fff9e7;border:4px solid var(--bd-brown);padding:4cqh 4cqw;display:grid;place-items:center;gap:1.4cqh}.bd-inner .bd-waiting h1{font-size:3cqw;background:none;border:0;box-shadow:none;color:var(--bd-ink)}.bd-waiting p{margin:0;font-size:1.8cqw}
+.bd-full{position:fixed;right:.35cqw;bottom:20cqh;writing-mode:vertical-rl;z-index:5;border:10px solid transparent;border-image:url(../../shared/ethicity-elementary-common-v1/ui/primary.png) 12 fill stretch;color:#fff9e7;background:none;font:12px/1.2 Ethicity,sans-serif;padding:5px 0;opacity:.9;cursor:pointer;image-rendering:pixelated}
+body.is-full.idle .bd-full{opacity:0}.bd-full:focus-visible{opacity:1;outline:3px solid #f3cf72}
+.bd-hint{position:fixed;left:2cqw;right:2cqw;bottom:2cqh;background:#fff9e7;border:3px solid #544931;padding:1cqh 1cqw;margin:0;font-size:1.4cqw;z-index:6}
+@media (prefers-reduced-motion:no-preference){.bd-inner>*{animation:bdIn .25s ease-out}@keyframes bdIn{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+.bd-pics.tiny .bd-pic strong{display:none}
+.bd-progress progress{appearance:none;-webkit-appearance:none;height:2.2cqh;border:3px solid var(--bd-brown);background:#fff9e7;border-radius:2px}.bd-progress progress::-webkit-progress-bar{background:#fff9e7}.bd-progress progress::-webkit-progress-value{background:#296546}.bd-progress progress::-moz-progress-bar{background:#296546}
+.bd-pics.zoomed{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.bd-pics.zoomed .bd-pic strong{font-size:min(2cqw,3.8cqh)}
+
+/* Teacher-console preview: the real board layout drawn at 1280x720 and scaled down. */
+.bd-preview{position:relative;aspect-ratio:16/9;overflow:hidden;border:3px solid #544931;background:#264a3a}
+.bd-preview .bd-host{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;transform:scale(var(--k,.23));font-family:Ethicity,'Malgun Gothic',sans-serif;color:var(--bd-ink);background:linear-gradient(#182f2550,#182f2535),url(../../shared/ethicity-elementary-common-v1/backgrounds/classroom.png) center/cover}
