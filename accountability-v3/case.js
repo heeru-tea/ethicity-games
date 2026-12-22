@@ -186,6 +186,8 @@ function plans(){
  <div class="footV">${B('rethink',L('다시 생각하기','Think again'))}${B('send',L('내 부탁 전하기','Make my requests')+' →','go',state.plans.length?'':'disabled')}</div>`);
  paintPortraits();
 }
+// Transient user intent is never written to the investigation record.
+let playRequested=false;
 function epilogue(view){
  const d=data(),r=Exhibit.outcome(state.plans);
  const who=L('가영','Gayoung');
@@ -205,19 +207,21 @@ function epilogue(view){
  const route=r.zone?L('선생님이 로봇 지도에 점토 마을을 표시했어요. “이곳은 청소하지 마!” 하고요.','Our teacher marked the clay village on the robot map as a no-clean zone.'):r.minho?L('민호가 바닥을 살피다 점토 마을을 봤어요. 그래서 로봇을 켜지 않고 우리가 손으로 쓸었어요.','Minho saw the village while checking, so we left the robot off and swept by hand.'):L('로봇이 점토 마을 쪽으로 왔어요! 제가 보고 급히 멈췄어요. 아슬아슬했어요.','The robot headed for the village! I saw it and stopped it just in time.');
  const small=safe?L('청소가 끝났어요. 점토 마을은 그대로예요!','Cleaning is done, and the clay village is safe!'):r.company?L('회사는 아직 로봇을 고치는 중이에요. 다음 청소 때 누가 멈출지는 아직 못 정했어요.','The company is still fixing the robot. Who will stop it next time?'):L('이번에는 겨우 멈췄어요. 다음 청소가 아직 걱정돼요.','We only just stopped it. I am still worried about next time.');
  const animation=view==='film',preview=view==='preview';
+ const still=!playRequested&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const playLabel=L('▶ 청소 장면 재생','▶ Play cleaning scene');
  frame(preview?L('다른 방법 상상하기','Imagine another way'):L('우리 반 점토 전시회','Our clay show'),tag,
  `<div class="labGrid"><div><canvas id="exhibitScreen" width="960" height="640" aria-label="${escape(preview?L('청소 금지 구역을 표시했을 때의 모습','Example no-clean zone'):route)}"></canvas>
  <div class="caption">${preview?L('상상한 모습이에요. 내 기록은 그대로예요.','A possible outcome. Your record stays the same.'):last?L('전시회가 시작됐어요.','The show begins.'):animation?L('점토 마을 주변을 살펴봐요.','Watch the path around the village.'):L('일주일 뒤 · 우리 교실','A week later · our classroom')}</div></div>
  <aside class="labPaper letterSheet"><h2>${preview?L('선생님이 구역을 정한다면?','What if the teacher sets the zone?'):L('가영이의 편지','From Gayoung')}</h2>
  ${preview?'':faceArt('gayoung',view==='outro'?(safe?2:0):view==='film'?(safe?1:0):1)}
- ${preview?`<p>${L('로봇이 작품을 스스로 알아본 걸까요? 지도에 표시한 곳을 피해 가는 모습을 보세요.','Did it recognize the artwork? Watch it follow the map.')}</p>${go('finish','수첩으로 돌아가기','Return to notebook')}`:
- last?`<p class="signal">${small}</p><p>${care}</p><p>${L('조사원님, 제 이야기를 들어 줘서 고마워요!','Thanks for listening!')}</p>${go('finish','사건 수첩 펼치기','Open case notes')}${safe?'':B('planAgain',L('부탁 다시 골라 보기','Choose requests again'))}${B('film',L('장면 다시 보기','Replay scene'))}`:
+ ${preview?`<p>${L('로봇이 작품을 스스로 알아본 걸까요? 지도에 표시한 곳을 피해 가는 모습을 보세요.','Did it recognize the artwork? Watch it follow the map.')}</p>${go('finish','수첩으로 돌아가기','Return to notebook')}${B('preview',still?playLabel:L('다시 보기','Replay'))}`:
+ last?`<p class="signal">${small}</p><p>${care}</p><p>${L('조사원님, 제 이야기를 들어 줘서 고마워요!','Thanks for listening!')}</p>${go('finish','사건 수첩 펼치기','Open case notes')}${safe?'':B('planAgain',L('부탁 다시 골라 보기','Choose requests again'))}${B('film',L('▶ 장면 다시 보기','▶ Replay scene'))}`:
  animation?`<p>${route}</p><p class="signal">${r.zone?L('로봇이 어디로 갈지 지켜봐 주세요!','Watch where it goes!'):r.minho?L('켜기 전에 살핀 덕분이에요.','Checking first made the difference.'):L('오늘 작품을 지킬 방법은 미리 정하지 못했어요.','We had no plan to protect the artwork today.')}</p>
- ${go('outro','편지 마저 읽기','Read on')}${B('film',L('다시 보기','Replay'))}`:
+ ${go('outro','편지 마저 읽기','Read on')}${B('film',still?playLabel:L('▶ 다시 보기','▶ Replay'))}`:
  `<p>${intro}</p>${r.company?`<p>${company}</p>`:''}${r.minho?`<p>${user}</p>`:''}
- <strong>${L('그런데 청소할 시간이 됐어요…','Then it was time to clean…')}</strong>${go('film','무슨 일이 있었을까?','What happened?')}`}
+ <strong>${L('그런데 청소할 시간이 됐어요…','Then it was time to clean…')}</strong>${go('film','▶ 청소 장면 재생','▶ Play cleaning scene')}${matchMedia('(prefers-reduced-motion: reduce)').matches?B('stillFilm',L('움직임 없이 보기','View without motion')):''}`}
  </aside></div>`);
- Exhibit.play($('exhibitScreen'),preview?{...r,zone:true}:r,view,lang);
+ Exhibit.play($('exhibitScreen'),preview?{...r,zone:true}:r,view,lang,playRequested);
 }
 function summary(){
  const d=data(),s=d.final;
@@ -293,12 +297,20 @@ function v3act(action){
  d.requests=state.plans.slice();d.outcome=Exhibit.outcome(d.requests);
  return show('mail');
  }
- if(cmd==='again'||cmd==='preview'||cmd==='planAgain'){
+ if(cmd==='stillFilm')return show('film');
+ if(cmd==='film'||cmd==='preview'){
+  playRequested=true;
+  try{
+   if(cmd==='preview'){state.screen='play';state.phase='review'}
+   return show(cmd);
+  }finally{playRequested=false}
+ }
+ if(cmd==='again'||cmd==='planAgain'){
  state.screen='play';state.phase='review';
  if(cmd==='planAgain'){state.simpleCompleted=false;return show('plan')}
- return show(cmd==='again'?'mail':'preview');
+ return show('mail');
  }
- if(['open','film','outro'].includes(cmd))return show(cmd);
+ if(['open','outro'].includes(cmd))return show(cmd);
  if(cmd==='finish'){state.screen='end';state.simpleCompleted=true;endState().stage='summary';return show('')}
 }
 

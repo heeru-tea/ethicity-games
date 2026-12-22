@@ -49,8 +49,8 @@ function pose(seconds){
 }
 // No prevention chosen: the robot heads for the rug and is stopped just short of it.
 function nearMiss(seconds){const u=Math.max(0,Math.min(1,seconds/3));return [40+72*u*u*(3-2*u),162,0]}
-function play(c,r,view,lang){
- const {g,R,box,textAt,bot}=pixels(c),k=lang==='ko',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(c,r,view,lang,requested=false){
+ const {g,R,box,textAt,bot}=pixels(c),k=lang==='ko',reduce=!requested&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  const bg=document.createElement('canvas');bg.width=960;bg.height=640;
  const original=WORLD.objects;
  try{WORLD.objects=original.filter(o=>['shelf','plant'].includes(o.kind));drawWorld(bg,true)}finally{WORLD.objects=original}
@@ -111,12 +111,29 @@ function play(c,r,view,lang){
  box(117,272,246,27,'#fff4cd','#755534');
  textAt(k?(view==='open'?'전시회 날  ·  아침':r.zone?'지도에 표시한 곳은 빙 돌아가요':r.minho?'로봇은 쉬고, 손으로 쓱쓱!':'앗! 마을 앞에서 급히 멈췄어요'):(view==='open'?'SHOW DAY':r.zone?'Going around the display':r.minho?'Sweeping by hand':'Stopped just in time!'),240,290,12)
  }
- const start=performance.now();
- function tick(now){if(!c.isConnected)return;
- const t=view==='open'?0:view==='outro'||reduce?11:Math.max(0,Math.min(11,(now-start)/1000));paint(t);
- if(t<11&&view!=='open')requestAnimationFrame(tick)}
- tick(start);
- Promise.allSettled(Object.values(artImages).map(im=>im.decode())).then(()=>{if(c.isConnected&&(view==='outro'||view==='open'||reduce))paint(view==='open'?0:11)});
+ // Only an explicit play or replay overrides the system's reduced-motion preference.
+ const still=view==='open'||view==='outro'||reduce;
+ const initial=view==='open'||!still?0:11;
+ paint(initial);
+ const assets=['robot','clayVillage'].map(key=>artImage('art-'+key,ART[key]));
+ const ready=assets.map(im=>typeof im.decode==='function'?im.decode():Promise.resolve());
+ Promise.allSettled(ready).then(()=>{
+  if(!c.isConnected)return;
+  if(still){paint(initial);return}
+  // Tab suspension and slow first frames must not skip the entire route.
+  let last=null,t=0;
+  function tick(now){
+   if(!c.isConnected)return;
+   if(document.hidden){last=null}
+   else{
+    if(last!==null)t=Math.min(11,t+Math.max(0,Math.min(250,now-last))/1000);
+    last=now;
+    paint(t);
+   }
+   if(t<11)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+ });
 }
 return {outcome,file,pose,nearMiss,play};
 })();
