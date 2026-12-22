@@ -105,3 +105,12 @@
 }
 
 @media(min-width:761px) and (max-height:850px){#caseLab .faceWrap{flex-direction:row;justify-content:center}#caseLab .face{width:104px;margin:0}#caseLab .weight{padding:8px}#caseLab .weight b{font-size:15px}.accidentCut img{width:144px}#caseLab .scaleBar{margin-bottom:8px;padding-top:8px;padding-bottom:8px}}
+
+#caseLab .cardButtons{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;justify-content:flex-end}
+#caseLab .cardShare{border:3px solid #335849;background:#fffbed}
+#caseLab .cardShare h2{margin:0}
+#caseLab .cardShare button{flex:1 1 140px}
+#caseLab #cardStatus{display:block;color:#214e45}
+#caseLab #cardText[hidden]{display:none}
+#caseLab #cardText{width:100%;margin-top:8px}
+@media(max-width:560px){#caseLab .cardButtons button{width:100%;flex:1 1 100%}}

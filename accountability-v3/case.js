@@ -223,6 +223,83 @@ function epilogue(view){
  </aside></div>`);
  Exhibit.play($('exhibitScreen'),preview?{...r,zone:true}:r,view,lang,playRequested);
 }
+// Build both exports from the current decision, without player metadata or earlier attempts.
+function decisionCard(){
+ const d=data(),title=L('깨진 화분 사건 · 내 결정 카드','The broken pot · My decision');
+ const tokens=cast.map((id,i)=>tr(clue(id).label)+'   '+(d.skipped?'':statusText(d.first,i)+' → ')+statusText(d.final,i));
+ const groups=[[d.skipped?L('책임 토큰 (처음은 건너뜀)','Tokens (first round skipped)'):L('책임 토큰 (처음 → 조사 뒤)','Tokens (before → after)'),tokens]];
+ if(d.proof==='?')groups.push([L('더 알고 싶은 점','What I still wonder'),[(d.unknown||'').trim()||L('아직 더 알아보고 싶어요.','I want to find out more.')]]);
+ else if(d.proof)groups.push([L('내가 고른 단서','My clue'),[tr(clue(d.proof).label)]]);
+ const why=$('whyV3').value.trim();
+ if(why)groups.push([L('내가 이렇게 생각한 까닭','My reason'),why.split(/\r?\n/)]);
+ groups.push([L('내가 고른 해결 방법','My requests'),state.plans.map(n=>{
+  const i=[3,1,2,0].indexOf(n);
+  return '• '+tr(roleLabels[i])+' · '+tr(tasks[i]);
+ })]);
+ return {title,groups};
+}
+function cardImage({title,groups}){
+ const c=document.createElement('canvas'),g=c.getContext('2d');
+ const font='32px "Malgun Gothic", sans-serif',ink='#214e45';
+ c.width=1080;g.font=font;
+ let y=185;
+ const lines=[];
+ for(const [heading,items] of groups){
+  lines.push([heading,y,true]);y+=56;
+  for(const item of items){
+   let line='';
+   const flush=()=>{lines.push([line,y,false]);line='';y+=49};
+   for(const word of item.match(/\S+\s*|\s+/gu)||[]){
+    if(line&&g.measureText(line+word).width>944)flush();
+    for(const ch of word){
+     if(g.measureText(line+ch).width>944)flush();
+     line+=ch;
+    }
+   }
+   flush();
+  }
+  y+=28;
+ }
+ c.height=y+12;
+ g.fillStyle='#fffbed';g.fillRect(0,0,c.width,c.height);
+ g.fillStyle=ink;g.fillRect(0,0,c.width,118);
+ g.lineWidth=8;g.strokeStyle=ink;g.strokeRect(4,4,c.width-8,c.height-8);
+ g.fillStyle='#fffbed';g.font='bold 44px "Malgun Gothic", sans-serif';g.fillText(title,58,75,830);
+ const robot=artImage('art-robot',ART.robot);
+ if(robot.naturalWidth){g.imageSmoothingEnabled=false;g.drawImage(robot,0,0,64,48,912,11,128,96)}
+ for(const [line,top,bold] of lines){
+  if(bold){g.fillStyle='#f4cd68';g.fillRect(36,top-27,10,28)}
+  g.font=(bold?'bold ':'')+font;g.fillStyle=bold?'#913f28':ink;g.fillText(line,60,top,960);
+ }
+ return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('PNG')),'image/png'));
+}
+async function shareDecision(mode){
+ const status=$('cardStatus'),field=$('cardText'),card=decisionCard();
+ field.hidden=true;status.textContent='';
+ if(mode==='text'){
+  field.value=[card.title,...card.groups.map(([k,v])=>[k,...v].join('\n'))].join('\n\n');
+  try{
+   await navigator.clipboard.writeText(field.value);
+   status.textContent=L('글을 복사했어요. 원하는 곳에 붙여 넣으세요.','Text copied. You can paste it now.');
+  }catch{
+   field.hidden=false;field.focus();field.select();
+   status.textContent=L('아래 글을 선택하고 직접 복사해 주세요.','Select and copy the text below.');
+  }
+  return;
+ }
+ try{
+  if(mode==='image'){
+   if(!navigator.clipboard?.write||!window.ClipboardItem)throw new Error('Clipboard');
+   await navigator.clipboard.write([new ClipboardItem({'image/png':cardImage(card)})]);
+   status.textContent=L('그림을 복사했어요. 원하는 곳에 붙여 넣으세요.','Image copied. You can paste it now.');
+  }else{
+   download(await cardImage(card),L('내_결정_카드.png','my-decision.png'));
+   status.textContent=L('결정 카드를 PNG 그림으로 저장해요.','Downloading your card as a PNG.');
+  }
+ }catch{
+  status.textContent=mode==='image'?L('그림 복사가 안 돼요. ‘이미지 저장’을 눌러 주세요.','Cannot copy the image. Choose Save image.'):L('저장하지 못했어요. ‘글 복사’를 눌러 주세요.','Cannot save. Choose Copy text.');
+ }
+}
 function summary(){
  const d=data(),s=d.final;
  const proof=sourcesNow().find(e=>e.source===d.proof);
@@ -239,9 +316,14 @@ function summary(){
  <textarea rows="2" id="whyV3" maxlength="300" placeholder="${L('내가 찾은 단서는 … 그래서 …','My clue was … so …')}">${escape(d.reflection)}</textarea>
  <small id="written" role="status">${saveProblem?L('저장할 수 없어요.','Could not save.'):L('이 탭에 자동 저장돼요.','Saved in this tab.')}</small></section></div>
  <div class="strip"><strong>${L('일주일 뒤','One week later')}</strong> · ${state.plans.includes(1)?L('선생님이 지도에 표시해 줘서 로봇이 마을을 돌아갔어요.','The robot used the teacher’s map to avoid the village.'):state.plans.includes(3)?L('민호가 바닥을 살핀 뒤 친구들이 직접 청소했어요.','Minho checked the floor and we swept by hand.'):L('로봇이 마을 앞에서 급히 멈췄어요. 다음 청소 준비는 아직이에요.','The robot was stopped just in time. Next time is not planned yet.')} ${state.plans.includes(0)?L('가영이는 친구들과 화분 조각으로 꽃 그림을 만들었어요.','Gayoung and friends made a mosaic.'):L('가영이는 화분을 어떻게 할지 아직 생각 중이에요.','Gayoung is still deciding about the pot.')}</div>
- <div class="footV">${B('again',L('가영이 편지 다시 보기','Read again'))}${!state.plans.includes(1)?B('preview',L('다른 청소 방법 보기','See another way')):''}${B('planAgain',L('다른 부탁 해 보기','Change requests'))}${btn(L('조사 기록 저장','Download notes'),'json','primary')}</div>
- <details class="strip"><summary>${L('더 해 보기','Extras')}</summary><div class="footV">${btn(L('내가 편지 쓰기','Write a letter'),'letter-open')}${btn(L('새 조사 시작','Start a new case'),'revision-new')}</div></details>`);
- $('whyV3').oninput=e=>{d.reflection=e.target.value;persist();$('written').textContent=saveProblem?L('저장할 수 없어요.','Could not save.'):L('수첩에 적었어요.','Saved.')};
+ <section class="strip cardShare"><h2>${L('내 결정 카드','My decision card')}</h2>
+ <div class="cardButtons">${B('card:text',L('글 복사','Copy text'),'primary')}${B('card:image',L('그림 복사','Copy image'))}${B('card:save',L('이미지 저장','Save image'))}</div>
+ <small id="cardStatus" role="status">${L('내가 쓴 글에 이름이나 연락처가 없는지 살펴봐요.','Check your writing for personal details before sharing.')}</small>
+ <textarea hidden readonly rows="6" id="cardText" aria-label="${L('복사할 글','Text to copy')}"></textarea></section>
+ <div class="cardButtons">${B('again',L('가영이 편지 다시 보기','Read again'))}${!state.plans.includes(1)?B('preview',L('다른 청소 방법 보기','See another way')):''}${B('planAgain',L('다른 부탁 해 보기','Change requests'))}</div>
+ <details class="strip"><summary>${L('더보기','More')}</summary><div class="cardButtons">${btn(L('전체 조사 기록 저장 (JSON)','Download full record (JSON)'),'json')}${btn(L('내가 편지 쓰기','Write a letter'),'letter-open')}${btn(L('새 조사 시작','Start a new case'),'revision-new')}</div></details>`);
+ const cardHint=$('cardStatus').textContent;
+ $('whyV3').oninput=e=>{d.reflection=e.target.value;$('cardText').hidden=true;$('cardStatus').textContent=cardHint;persist();$('written').textContent=saveProblem?L('저장할 수 없어요.','Could not save.'):L('수첩에 적었어요.','Saved.')};
 }
 function renderV3(v){
  if(v==='first'||v==='second')return weigh(v==='first');
@@ -251,6 +333,7 @@ function renderV3(v){
 }
 function v3act(action){
  const [cmd,val,arg]=action.split(':'),i=Number(val),d=data(),s=d.draft;
+ if(cmd==='card')return shareDecision(val);
  if(['coin','mark','undo'].includes(cmd)){
  const y=scrollY;d.undo??=[];
  if(cmd==='undo'){if(d.undo.length)d.draft=d.undo.pop()}

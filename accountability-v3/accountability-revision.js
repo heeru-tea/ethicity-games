@@ -338,7 +338,7 @@ document.title=L('윤리시티 · 책임 조사단','Ethicity · Accountability 
   const buttons=[...document.querySelectorAll('.avatars [data-action^="avatar:"]')];
   for(const button of buttons){const index=Number(button.dataset.action.split(':')[1]),selected=player.character===['char_03','char_04'][index];button.setAttribute('aria-pressed',String(selected));let label=button.querySelector('.avatar-selection-label');if(!label){label=document.createElement('span');label.className='avatar-selection-label';button.append(label);}label.textContent=selected?L('선택했어요 ✓','Selected ✓'):L('선택하기','Choose');}
   let status=$('avatar-status');if(!status&&buttons.length){status=document.createElement('p');status.id='avatar-status';status.setAttribute('role','status');buttons[0].parentElement.after(status);}
-  if(status)status.textContent=L('조사원 '+(player.character==='char_04'?2:1)+'과 함께해요.','Investigator '+(player.character==='char_04'?2:1)+' is selected.');
+  if(status)status.textContent=L((player.character==='char_04'?'조사원 2와 함께해요.':'조사원 1과 함께해요.'),'Investigator '+(player.character==='char_04'?2:1)+' is selected.');
  }
  renderStart=function(){const result=previousStart.apply(this,arguments);selectionFeedback();return result;};
  act=function(action){if(/^avatar:[01]$/.test(action)&&state.screen==='start'){const index=Number(action.split(':')[1]);player.character=['char_03','char_04'][index];if($('nickname'))player.nickname=$('nickname').value;selectionFeedback();persist();artImage('avatar'+index,REFERENCE_SPRITES[index]);drawWorld();return;}return previousAction.apply(this,arguments);};
